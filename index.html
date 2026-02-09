@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhwa Artist Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Language Selection Overlay -->
+    <div id="lang-overlay" class="lang-overlay">
+        <div class="lang-content">
+            <h1 class="logo-intro">Art of Minhwa</h1>
+            <div class="lang-buttons">
+                <button onclick="setLanguage('ko')">한국어</button>
+                <span class="divider">|</span>
+                <button onclick="setLanguage('en')">English</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-app" class="hidden">
+        <header>
+            <div class="container header-container">
+                <div class="logo">Minhwa Artist</div>
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="#about" data-key="nav.about">소개</a></li>
+                        <li><a href="#works" data-key="nav.works">작품</a></li>
+                        <li><a href="#contact" data-key="nav.contact">연락처</a></li>
+                    </ul>
+                    <div class="lang-switch">
+                        <button onclick="toggleLanguage()" id="curr-lang-btn">EN</button>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <section id="hero" class="hero-section">
+                <div class="hero-text">
+                    <h2 data-key="hero.title">전통의 숨결, 현대의 감각</h2>
+                    <p data-key="hero.subtitle">민화, 그 따뜻한 이야기</p>
+                </div>
+            </section>
+
+            <section id="about" class="section-padding">
+                <div class="container">
+                    <h3 class="section-title" data-key="about.title">작가 소개</h3>
+                    <div class="about-content">
+                        <div class="artist-img-placeholder">
+                            <!-- Image will go here -->
+                        </div>
+                        <div class="artist-bio">
+                            <p data-key="about.desc">
+                                작가 소개글이 들어갈 자리입니다.<br>
+                                민화의 아름다움을 현대적으로 재해석합니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="works" class="section-padding bg-alt">
+                <div class="container">
+                    <h3 class="section-title" data-key="works.title">작품 갤러리</h3>
+                    <div class="gallery-grid" id="gallery-grid">
+                        <!-- Works will be injected via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="section-padding">
+                <div class="container contact-container">
+                    <h3 class="section-title" data-key="contact.title">연락하기</h3>
+                    <p data-key="contact.desc">작품 문의 및 협업 제안은 아래로 연락주세요.</p>
+                    <a href="mailto:artist@example.com" class="contact-email">artist@example.com</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2024 Minhwa Artist Portfolio. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="modal hidden">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modal-img">
+        <div id="modal-caption"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
